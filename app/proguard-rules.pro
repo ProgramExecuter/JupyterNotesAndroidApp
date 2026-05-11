@@ -1,0 +1,2 @@
+-keep class com.amitsinghrana.dsarevisionnotes.data.remote.dto.** { *; }
+-keepattributes Signature
