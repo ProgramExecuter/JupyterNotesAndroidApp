@@ -13,6 +13,9 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE tag = :tag ORDER BY cached_at DESC LIMIT :limit")
     suspend fun latestByTag(tag: String, limit: Int = 50): List<NoteEntity>
 
+    @Query("SELECT DISTINCT file_name FROM notes WHERE tag = :tag ORDER BY file_name")
+    suspend fun fileNamesByTag(tag: String): List<String>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertAll(notes: List<NoteEntity>)
 

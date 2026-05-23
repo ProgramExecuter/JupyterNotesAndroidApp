@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.amitsinghrana.dsarevisionnotes.di.AppContainer
 import com.amitsinghrana.dsarevisionnotes.presentation.home.HomeViewModel
+import com.amitsinghrana.dsarevisionnotes.presentation.problems.ProblemSearchViewModel
 import com.amitsinghrana.dsarevisionnotes.presentation.settings.SettingsViewModel
+import com.amitsinghrana.dsarevisionnotes.presentation.specific.SpecificFileViewModel
 import com.amitsinghrana.dsarevisionnotes.presentation.stats.StatsViewModel
 
 class AppViewModelFactory(
@@ -19,6 +21,14 @@ class AppViewModelFactory(
 
         modelClass.isAssignableFrom(SettingsViewModel::class.java) -> SettingsViewModel(
             settingsDataStore = container.settingsDataStore
+        ) as T
+
+        modelClass.isAssignableFrom(SpecificFileViewModel::class.java) -> SpecificFileViewModel(
+            repository = container.notesRepository
+        ) as T
+
+        modelClass.isAssignableFrom(ProblemSearchViewModel::class.java) -> ProblemSearchViewModel(
+            repository = container.notesRepository
         ) as T
 
         modelClass.isAssignableFrom(StatsViewModel::class.java) -> StatsViewModel(

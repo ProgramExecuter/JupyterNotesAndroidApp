@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Article
 import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
@@ -40,8 +42,12 @@ import com.amitsinghrana.dsarevisionnotes.domain.model.AppSettings
 import com.amitsinghrana.dsarevisionnotes.presentation.home.HomeScreen
 import com.amitsinghrana.dsarevisionnotes.presentation.home.HomeScreen.TopBarActions
 import com.amitsinghrana.dsarevisionnotes.presentation.home.HomeViewModel
+import com.amitsinghrana.dsarevisionnotes.presentation.problems.ProblemSearchScreen
+import com.amitsinghrana.dsarevisionnotes.presentation.problems.ProblemSearchViewModel
 import com.amitsinghrana.dsarevisionnotes.presentation.settings.SettingsScreen
 import com.amitsinghrana.dsarevisionnotes.presentation.settings.SettingsViewModel
+import com.amitsinghrana.dsarevisionnotes.presentation.specific.SpecificFileScreen
+import com.amitsinghrana.dsarevisionnotes.presentation.specific.SpecificFileViewModel
 import com.amitsinghrana.dsarevisionnotes.presentation.stats.StatsScreen
 import com.amitsinghrana.dsarevisionnotes.presentation.stats.StatsViewModel
 import com.amitsinghrana.dsarevisionnotes.presentation.util.AppViewModelFactory
@@ -124,6 +130,18 @@ fun DsaRevisionNotesRoot(container: AppContainer) {
                         )
                         StatsScreen(viewModel = statsViewModel)
                     }
+                    composable(AppRoute.SpecificFile.route) {
+                        val specificFileViewModel: SpecificFileViewModel = viewModel(
+                            factory = AppViewModelFactory(container)
+                        )
+                        SpecificFileScreen(viewModel = specificFileViewModel)
+                    }
+                    composable(AppRoute.ProblemSearch.route) {
+                        val problemSearchViewModel: ProblemSearchViewModel = viewModel(
+                            factory = AppViewModelFactory(container)
+                        )
+                        ProblemSearchScreen(viewModel = problemSearchViewModel)
+                    }
                     composable(AppRoute.Settings.route) {
                         val settingsViewModel: SettingsViewModel = viewModel(
                             factory = AppViewModelFactory(container)
@@ -151,6 +169,8 @@ private enum class AppRoute(
 ) {
     Notes("notes", "Notes", Icons.Outlined.Article),
     Stats("stats", "Stats", Icons.Outlined.BarChart),
+    SpecificFile("specific_file", "Specific File", Icons.Outlined.InsertDriveFile),
+    ProblemSearch("problem_search", "Problem Search", Icons.Outlined.Search),
     Settings("settings", "Settings", Icons.Outlined.Settings);
 
     companion object {

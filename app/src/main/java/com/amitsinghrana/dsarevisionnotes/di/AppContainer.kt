@@ -15,6 +15,7 @@ class AppContainer(context: Context) {
 
     val notesRepository: NotesRepository = NotesRepositoryImpl(
         api = api,
-        noteDao = database.noteDao()
+        noteDao = database.noteDao(),
+        problemSearchDao = database.problemSearchDao()
     )
 }
