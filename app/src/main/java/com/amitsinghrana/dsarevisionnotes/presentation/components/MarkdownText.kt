@@ -23,6 +23,7 @@ import io.noties.markwon.Markwon
 import io.noties.markwon.MarkwonConfiguration
 import io.noties.markwon.core.MarkwonTheme
 import io.noties.markwon.html.HtmlPlugin
+import io.noties.markwon.image.coil.CoilImagesPlugin
 import io.noties.markwon.syntax.SyntaxHighlight
 
 @Composable
@@ -46,6 +47,8 @@ fun MarkdownText(
                         .codeBlockBackgroundColor(codeBackgroundColor)
                         .codeBlockTextColor(codeTextColor)
                         .codeTextColor(codeTextColor)
+                        .codeTypeface(Typeface.MONOSPACE)
+                        .codeBlockTypeface(Typeface.MONOSPACE)
                         .codeBlockTextSize(context.spToPx(13f))
                         .codeTextSize(context.spToPx(13f))
                         .codeBlockMargin(context.dpToPx(8f))
@@ -56,6 +59,7 @@ fun MarkdownText(
                     builder.syntaxHighlight(CodeSyntaxHighlight(codePalette))
                 }
             })
+            .usePlugin(CoilImagesPlugin.create(context))
             .usePlugin(HtmlPlugin.create())
             .build()
     }
