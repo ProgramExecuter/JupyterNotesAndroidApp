@@ -1,6 +1,8 @@
 # DSA Revision Notes
 
 An Android app built with Kotlin and Jetpack Compose for reviewing random DSA notes from the public Jupyter Notes API.
+It consumes data from below API Repository:
+> `https://github.com/ProgramExecuter/JupyterNotesPipeline`
 
 ## Features
 
